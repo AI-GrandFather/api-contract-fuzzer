@@ -3,6 +3,7 @@
 [![CI](https://github.com/AI-GrandFather/api-contract-fuzzer/actions/workflows/ci.yml/badge.svg)](https://github.com/AI-GrandFather/api-contract-fuzzer/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](./package.json)
+[![npm](https://img.shields.io/npm/v/api-contract-fuzzer)](https://www.npmjs.com/package/api-contract-fuzzer)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
 
 OpenAPI 3.0/3.1 **breaking-change detector**, **deterministic offline mock server**, and **live stateful API contract fuzzer** for Node.js 20+.
@@ -14,7 +15,7 @@ No `node_modules`. No Docker. No paid SaaS. Just one lightweight ESM package tha
 Run it without cloning or installing (Node.js 20 or newer):
 
 ```bash
-npx github:AI-GrandFather/api-contract-fuzzer diff petstore-v1.yaml petstore-v2.yaml
+npx api-contract-fuzzer diff petstore-v1.yaml petstore-v2.yaml
 ```
 
 [What changed in the latest version](CHANGELOG.md)
