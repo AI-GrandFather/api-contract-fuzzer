@@ -30,11 +30,14 @@
     "json-schema",
     "zero-dependency"
   ],
-  "author": "Mian Muhammad Athar <https://atharbuilds.com>",
+  "author": "Mian Muhammad Athar <athar@atharbuilds.com> (https://atharbuilds.com)",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/AI-GrandFather/api-contract-fuzzer.git"
   },
-  "homepage": "https://github.com/AI-GrandFather/api-contract-fuzzer#readme"
+  "homepage": "https://github.com/AI-GrandFather/api-contract-fuzzer#readme",
+  "bugs": {
+    "url": "https://github.com/AI-GrandFather/api-contract-fuzzer/issues"
+  }
 }

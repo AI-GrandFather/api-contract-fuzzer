@@ -1,5 +1,10 @@
 # api-contract-fuzzer
 
+[![CI](https://github.com/AI-GrandFather/api-contract-fuzzer/actions/workflows/ci.yml/badge.svg)](https://github.com/AI-GrandFather/api-contract-fuzzer/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
+
 Zero-dependency OpenAPI 3.0/3.1 **breaking-change detector**, **deterministic offline mock server**, and **live stateful API contract fuzzer** for Node.js 20+.
 
 No `node_modules`. No Docker. No paid SaaS. Just one lightweight ESM package that catches API regressions in PRs, spins up schema-validating mocks offline, and fuzzes live HTTP endpoints with stateful CRUD chaining and SARIF 2.1.0 CI output.
