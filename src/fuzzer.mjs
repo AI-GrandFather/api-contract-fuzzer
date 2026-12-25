@@ -1,5 +1,5 @@
 // Live OpenAPI Contract & Stateful CRUD Sequence Fuzzer + SARIF 2.1.0 exporter.
-import { HTTP_METHODS } from "./yaml-subset.mjs";
+import { HTTP_METHODS } from "./spec-loader.mjs";
 import { validateSchema } from "./schema-validator.mjs";
 import { createRng, generateValidValue, generateAdversarialPayloads } from "./data-gen.mjs";
 
@@ -489,7 +489,7 @@ export function toSarif(report, specPath = "openapi.yaml") {
         tool: {
           driver: {
             name: "api-contract-fuzzer",
-            version: "1.0.0",
+            version: "1.1.0",
             informationUri: "https://github.com/AI-GrandFather/api-contract-fuzzer",
             rules: SARIF_RULES,
           },

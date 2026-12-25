@@ -1,7 +1,7 @@
 {
   "name": "api-contract-fuzzer",
-  "version": "1.0.0",
-  "description": "Zero-dependency OpenAPI 3.0/3.1 breaking-change detector, deterministic offline mock server, and live stateful API contract fuzzer.",
+  "version": "1.1.0",
+  "description": "OpenAPI 3.0/3.1 breaking-change detector, deterministic offline mock server, and live stateful API contract fuzzer.",
   "type": "module",
   "main": "./src/index.mjs",
   "exports": {
@@ -28,7 +28,7 @@
     "breaking-changes",
     "sarif",
     "json-schema",
-    "zero-dependency"
+    "yaml"
   ],
   "author": "Mian Muhammad Athar <athar@atharbuilds.com> (https://atharbuilds.com)",
   "license": "MIT",
@@ -39,5 +39,16 @@
   "homepage": "https://github.com/AI-GrandFather/api-contract-fuzzer#readme",
   "bugs": {
     "url": "https://github.com/AI-GrandFather/api-contract-fuzzer/issues"
-  }
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
 }

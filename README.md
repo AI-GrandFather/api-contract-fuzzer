@@ -5,14 +5,25 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](./package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
 
-Zero-dependency OpenAPI 3.0/3.1 **breaking-change detector**, **deterministic offline mock server**, and **live stateful API contract fuzzer** for Node.js 20+.
+OpenAPI 3.0/3.1 **breaking-change detector**, **deterministic offline mock server**, and **live stateful API contract fuzzer** for Node.js 20+.
 
 No `node_modules`. No Docker. No paid SaaS. Just one lightweight ESM package that catches API regressions in PRs, spins up schema-validating mocks offline, and fuzzes live HTTP endpoints with stateful CRUD chaining and SARIF 2.1.0 CI output.
 
+![Terminal demo of api-contract-fuzzer](docs/demo.svg)
+
+Run it without cloning or installing (Node.js 20 or newer):
+
+```bash
+npx github:AI-GrandFather/api-contract-fuzzer diff petstore-v1.yaml petstore-v2.yaml
+```
+
+[What changed in the latest version](CHANGELOG.md)
+
 ## What It Does
 
-1. **YAML & JSON OpenAPI Loader + `$ref` Resolver (`src/yaml-subset.mjs`)**
-   - Built-in YAML subset parser (nested mappings/sequences, quoted scalars, flow `{}`/`[]`, comments, `|`/`>` block scalars) plus JSON support.
+1. **YAML & JSON OpenAPI Loader + `$ref` Resolver (`src/spec-loader.mjs`)**
+   - Full YAML 1.2 (via [`yaml`](https://github.com/eemeli/yaml), the only runtime dependency) and JSON.
+   - Handles very large specs: Stripe's 6.6 MB OpenAPI file validates in about a second.
    - Recursive JSON Pointer `$ref` resolution (`#/components/schemas/...`) with circular-reference protection.
 2. **OpenAPI Breaking-Change Diff Engine (`src/diff.mjs`)**
    - Compares `old-spec` vs `new-spec` with direction-aware schema semantics (request tightening = breaking; response widening/removal = breaking).
@@ -112,7 +123,7 @@ await mock.stop();
 api-contract-fuzzer/
 ├── bin/api-fuzzer.mjs       # CLI entrypoint (validate, diff, mock, fuzz)
 ├── src/
-│   ├── yaml-subset.mjs      # Zero-dep YAML parser, JSON loader, circular-safe $ref resolver
+│   ├── spec-loader.mjs      # YAML/JSON loader, circular-safe $ref resolver
 │   ├── schema-validator.mjs # Recursive JSON Schema / OpenAPI 3.0-3.1 validator
 │   ├── diff.mjs             # Direction-aware OpenAPI breaking-change diff engine
 │   ├── data-gen.mjs         # Seeded Mulberry32 valid-data & adversarial payload generator

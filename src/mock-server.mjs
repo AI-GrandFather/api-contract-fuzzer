@@ -1,6 +1,6 @@
 // Deterministic Offline OpenAPI Mock Server with live request validation and CORS.
 import http from "node:http";
-import { HTTP_METHODS } from "./yaml-subset.mjs";
+import { HTTP_METHODS } from "./spec-loader.mjs";
 import { validateSchema, coerceParameterValue } from "./schema-validator.mjs";
 import { createRng, generateValidValue, hashString } from "./data-gen.mjs";
 

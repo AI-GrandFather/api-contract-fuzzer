@@ -1,5 +1,5 @@
 // OpenAPI 3.0/3.1 Breaking-Change Diff Engine.
-import { HTTP_METHODS } from "./yaml-subset.mjs";
+import { HTTP_METHODS } from "./spec-loader.mjs";
 
 function normalizePath(p) {
   return p.replace(/\{[^}]+\}/g, "{*}");

@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   parseYaml,
+  resolveRefs,
   loadSpecFromString,
   loadSpecFile,
   validateOpenApiStructure,
@@ -67,6 +68,33 @@ items:
   assert.deepEqual(parsed.inlineObj, { key: "val", nested: [1, 2] });
   assert.equal(parsed.items.length, 2);
   assert.deepEqual(parsed.items[1], { name: "beta", count: 20 });
+});
+
+// 1b. YAML features found in real published specs
+test("YAML loader keeps folded $refs, markdown headings in block text, and multi-line strings", () => {
+  const doc = parseYaml([
+    "a:", "  $ref: >-", "    #/components/schemas/Long",
+    "b: |", "  # Heading", "  body", "c: first line", "  second line",
+  ].join("\n"));
+  assert.equal(doc.a.$ref, "#/components/schemas/Long");
+  assert.equal(doc.b, "# Heading\nbody\n");
+  assert.equal(doc.c, "first line second line");
+});
+
+// 1c. Densely cross-referenced schemas must not expand exponentially
+test("Reference resolver stays fast on densely cyclic schemas", () => {
+  const N = 40;
+  const schemas = {};
+  for (let i = 0; i < N; i++) {
+    const properties = {};
+    for (let k = 1; k <= 6; k++) properties[`p${k}`] = { $ref: `#/components/schemas/S${(i + k) % N}` };
+    schemas[`S${i}`] = { type: "object", properties };
+  }
+  const started = Date.now();
+  const { unresolvedRefs, circularRefs } = resolveRefs({ components: { schemas } });
+  assert.equal(unresolvedRefs.length, 0);
+  assert.ok(circularRefs.length > 0);
+  assert.ok(Date.now() - started < 5000, "resolver took too long");
 });
 
 // 2. JSON & YAML loading + $ref resolution with circular-ref protection

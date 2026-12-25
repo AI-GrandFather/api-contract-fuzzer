@@ -6,7 +6,7 @@ export {
   loadSpecFile,
   validateOpenApiStructure,
   HTTP_METHODS,
-} from "./yaml-subset.mjs";
+} from "./spec-loader.mjs";
 
 export { validateSchema, coerceParameterValue } from "./schema-validator.mjs";
 export { diffSpecs, formatDiffText, formatDiffMarkdown } from "./diff.mjs";
