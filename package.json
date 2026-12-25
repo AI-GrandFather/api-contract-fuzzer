@@ -8,7 +8,7 @@
     ".": "./src/index.mjs"
   },
   "bin": {
-    "api-fuzzer": "./bin/api-fuzzer.mjs"
+    "api-fuzzer": "bin/api-fuzzer.mjs"
   },
   "scripts": {
     "test": "node test/run.mjs",
@@ -34,7 +34,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AI-GrandFather/api-contract-fuzzer.git"
+    "url": "git+https://github.com/AI-GrandFather/api-contract-fuzzer.git"
   },
   "homepage": "https://github.com/AI-GrandFather/api-contract-fuzzer#readme",
   "bugs": {
